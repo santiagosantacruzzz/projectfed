@@ -82,7 +82,7 @@ export default function Checkout() {
                   <div>
                     <p className={styles.kicker}>Ruta más corta · Dijkstra</p>
                     <p className={styles.routeText}>
-                      {route.blocks} cuadras hasta {route.corner.label}
+                      {route.blocks} tramos de calle hasta {route.corner.label}
                     </p>
                   </div>
                   <dl className={styles.facts}>

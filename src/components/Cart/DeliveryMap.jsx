@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import L from "leaflet";
 import { CircleMarker, MapContainer, Marker, Polyline, TileLayer, Tooltip, useMapEvents } from "react-leaflet";
 import { neighborhoodGraph } from "../../hooks/useDeliveryRoute.js";
-import { STORE_CORNER } from "../../helpers/neighborhood.js";
+import { STORE } from "../../helpers/neighborhood.js";
 import styles from "./DeliveryMap.module.scss";
 
 const storeIcon = L.divIcon({
@@ -32,7 +32,7 @@ function ClickCatcher({ onPick }) {
  */
 export default function DeliveryMap({ point, route, onPick, height = 420, showGraph = true }) {
   const graph = neighborhoodGraph;
-  const store = graph.nodes.get(STORE_CORNER);
+  const store = STORE;
 
   const streets = useMemo(
     () =>
@@ -48,26 +48,25 @@ export default function DeliveryMap({ point, route, onPick, height = 420, showGr
 
   return (
     <div className={styles.wrap} style={{ height }}>
-      <MapContainer center={center} zoom={16} scrollWheelZoom={false} className={styles.map}>
+      <MapContainer center={center} zoom={16} scrollWheelZoom={false} preferCanvas className={styles.map}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {showGraph &&
           streets.map((s) => (
-            <Polyline key={s.key} positions={s.coords} pathOptions={{ color: "#a80b05", weight: 3, opacity: 0.25 }} />
+            <Polyline key={s.key} positions={s.coords} pathOptions={{ color: "#a80b05", weight: 2, opacity: 0.22 }} />
           ))}
-        {showGraph &&
-          [...graph.nodes.values()].map((n) => (
-            <CircleMarker key={n.id} center={[n.lat, n.lng]} radius={2.5} pathOptions={{ color: "#a80b05", opacity: 0.5, fillOpacity: 0.5 }}>
-              <Tooltip direction="top">{n.label}</Tooltip>
-            </CircleMarker>
-          ))}
+        {route?.nodes?.map((n) => (
+          <CircleMarker key={n.id} center={[n.lat, n.lng]} radius={4} pathOptions={{ color: "#a80b05", fillColor: "#ffcf00", fillOpacity: 1, weight: 2 }}>
+            <Tooltip direction="top">{n.label}</Tooltip>
+          </CircleMarker>
+        ))}
         {route && (
           <Polyline positions={route.coords} pathOptions={{ color: "#df0100", weight: 6, opacity: 0.9, lineCap: "round" }} />
         )}
         <Marker position={[store.lat, store.lng]} icon={storeIcon}>
-          <Tooltip direction="right" offset={[18, 0]}>Las 3 SSS · {store.label}</Tooltip>
+          <Tooltip direction="right" offset={[18, 0]}>Las 3 SSS · {store.address}</Tooltip>
         </Marker>
         {point && <Marker position={[point.lat, point.lng]} icon={homeIcon} />}
         {onPick && <ClickCatcher onPick={onPick} />}
