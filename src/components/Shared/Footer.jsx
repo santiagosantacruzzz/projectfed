@@ -10,7 +10,7 @@ export default function Footer() {
         <ul className={styles.facts}>
           <li>Domicilios de {DELIVERY.opens}:00 a. m. a {DELIVERY.closes - 12}:00 p. m.</li>
           <li>Envío gratis desde {money(DELIVERY.freeFrom)}</li>
-          <li>Vallegrande · Cali</li>
+          <li>Valle Grande · Cali</li>
         </ul>
         <p className={styles.small}>Proyecto final · Estructuras de Datos y Algoritmos 2 · UAO</p>
       </div>

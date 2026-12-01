@@ -32,7 +32,7 @@ export default function Menu() {
           <img src="/logo.png" alt="Tienda y Quesera Las 3 SSS" className={styles.logo} width="72" height="72" />
           <span className={styles.brandText}>
             <span className={styles.script}>las 3 SSS</span>
-            <span className={styles.tagline}>Tienda y quesera · Vallegrande</span>
+            <span className={styles.tagline}>Tienda y quesera · Valle Grande</span>
           </span>
         </Link>
 
