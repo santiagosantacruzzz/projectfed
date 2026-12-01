@@ -1,7 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 
 const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_KEY;
+// Acepta el nombre nuevo que muestra Supabase (publishable) y el anterior
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.VITE_SUPABASE_KEY;
 
 /**
  * Una sola instancia del cliente para toda la app.
