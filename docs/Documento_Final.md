@@ -4,6 +4,10 @@
 Universidad Autónoma de Occidente · Ingeniería Informática
 Integrante: Santiago Santacruz Samboni (2240524)
 
+- Aplicación: https://projectfed-kqi6.netlify.app
+- Propuesta gráfica (Figma): https://www.figma.com/design/w6RdwGIREdHihAMNO7jhUh/lasssspryt?node-id=0-1
+- Repositorio: https://github.com/santiagosantacruzzz/projectfed
+
 ---
 
 ## 1. Problema y alcance

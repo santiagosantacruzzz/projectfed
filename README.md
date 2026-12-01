@@ -14,7 +14,7 @@ Plataforma web de pedidos para Las Tres SSS (Vallegrande, Cali): catálogo con b
 
 | | |
 |---|---|
-| Propuesta gráfica (Figma) | _pendiente: pegar enlace_ |
+| Propuesta gráfica (Figma) | https://www.figma.com/design/w6RdwGIREdHihAMNO7jhUh/lasssspryt?node-id=0-1 |
 | Aplicación desplegada (Netlify) | https://projectfed-kqi6.netlify.app |
 | Backend | Supabase (base de datos, autenticación y tiempo real; no hay servidor propio) |
 | Documento final | [docs/Documento_Final.md](docs/Documento_Final.md) |
@@ -69,3 +69,4 @@ Cada módulo se trabajó en su rama y se mezcló en `main`:
 | `feature/identidad-visual` | Paleta, tipografías y logo de la Tienda y Quesera Las 3 SSS |
 | `fix/llave-publishable` | Variable de la llave publishable de Supabase |
 | `feature/mapa-real` | Grafo con las calles reales de Valle Grande y la tienda en Calle 82D #22-131 |
+| `docs/enlace-figma` | Enlace de la propuesta gráfica en el README |
