@@ -99,17 +99,18 @@ Una sola clase `Heap` guardada en arreglo (hijos en `2i+1` y `2i+2`), con un com
 
 El tablero del admin dibuja ambos heaps por niveles para mostrar la propiedad de orden (cada padre ≥ sus hijos en el max heap).
 
-### 3.6 Grafo ponderado — calles y ruta del domicilio
+### 3.6 Grafo ponderado — calles reales y ruta del domicilio
 
-El barrio se modela como un grafo con **lista de adyacencia** (`Map` id → [{to, weight}]):
+El barrio se modela con las **calles reales de Valle Grande y alrededores**, tomadas de OpenStreetMap (© colaboradores de OpenStreetMap, licencia ODbL) y guardadas en `src/helpers/vallegrande-grafo.json`. El grafo usa **lista de adyacencia** (`Map` id → [{to, weight}]):
 
-- **Vértices:** 54 esquinas (calles 80–88 × carreras 22–27) con latitud y longitud.
-- **Aristas:** tramos de cuadra; el peso son los metros, calculados con la fórmula de haversine.
-- Se quitan tramos que no se pueden recorrer (el parque, el canal, una calle cerrada) para que la ruta más corta no sea siempre la recta.
+- **Vértices:** 672 esquinas (cruces de dos o más vías) con latitud, longitud y nombre real, por ejemplo *Carrera 22 con Calle 85*.
+- **Aristas:** 988 tramos de calle entre esquinas. El peso son los **metros reales** del tramo, sumando con la fórmula de haversine cada punto de la forma de la calle (así las curvas cuentan).
+- Solo se incluyen vías por donde puede pasar una moto (primarias, secundarias, terciarias y residenciales). Los peatonales quedan por fuera, y se conserva la componente conexa más grande para que siempre exista ruta.
+- **La tienda** está en la Calle 82D #22-131, sobre el peatonal de la Calle 82D. La moto sale por la **Carrera 23**, que es el vértice de origen.
 
-Cuando el cliente toca el mapa: se busca la esquina más cercana (`nearestNode`, O(V)), se corre **Dijkstra** desde la esquina de la tienda con un min heap (**O((V + E) log V)**) y se reconstruye la ruta con el arreglo `prev`. La distancia define el costo del domicilio y la ruta (lista de esquinas) se guarda en el pedido, para que el admin la vea dibujada. En el tablero, un **BFS** cuenta cuántas esquinas quedan a 5 y 10 cuadras de la tienda (cobertura).
+Cuando el cliente toca el mapa: se busca la esquina más cercana (`nearestNode`, O(V)), se corre **Dijkstra** desde la Carrera 23 con un min heap (**O((V + E) log V)**) y se reconstruye la ruta con el arreglo `prev`. La distancia total suma el tramo a pie de la puerta a la Carrera 23, la ruta por calles y el tramo de la última esquina a la casa. Esa distancia define el costo del domicilio. La ruta (lista de esquinas) se guarda en el pedido para que el admin la vea dibujada. En el tablero, un **BFS** cuenta cuántas esquinas quedan a 5 y 10 tramos de la tienda.
 
-> Las coordenadas del barrio son aproximadas. Para ajustarlas a la ubicación real basta con cambiar `ORIGIN` y `STORE_CORNER` en `src/helpers/neighborhood.js`.
+> Simplificación: el grafo es no dirigido, así que no tiene en cuenta el sentido de las vías.
 
 ---
 

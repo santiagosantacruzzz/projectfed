@@ -15,7 +15,7 @@ Plataforma web de pedidos para Las Tres SSS (Vallegrande, Cali): catálogo con b
 | | |
 |---|---|
 | Propuesta gráfica (Figma) | _pendiente: pegar enlace_ |
-| Aplicación desplegada (Netlify) | _pendiente: pegar enlace_ |
+| Aplicación desplegada (Netlify) | https://projectfed-kqi6.netlify.app |
 | Backend | Supabase (base de datos, autenticación y tiempo real; no hay servidor propio) |
 | Documento final | [docs/Documento_Final.md](docs/Documento_Final.md) |
 
@@ -28,7 +28,7 @@ Plataforma web de pedidos para Las Tres SSS (Vallegrande, Cali): catálogo con b
 | Pila (extra) | Deshacer en el carrito | `src/structures/Stack.js` |
 | Trie | Buscador con autocompletado | `src/structures/Trie.js` |
 | Heap (max / min) | Lo más pedido, por agotarse, Dijkstra | `src/structures/Heap.js` |
-| Grafo ponderado | Calles del barrio y ruta del domicilio (Dijkstra, BFS) | `src/structures/Graph.js` |
+| Grafo ponderado | Calles reales de Valle Grande (OpenStreetMap) y ruta del domicilio (Dijkstra, BFS) | `src/structures/Graph.js` |
 
 La explicación de cada una y por qué se escogió está en el [documento final](docs/Documento_Final.md#3-estructuras-de-datos).
 
@@ -67,3 +67,5 @@ Cada módulo se trabajó en su rama y se mezcló en `main`:
 | `feature/trastienda` | Panel del administrador |
 | `docs/entrega` | Documento final y README |
 | `feature/identidad-visual` | Paleta, tipografías y logo de la Tienda y Quesera Las 3 SSS |
+| `fix/llave-publishable` | Variable de la llave publishable de Supabase |
+| `feature/mapa-real` | Grafo con las calles reales de Valle Grande y la tienda en Calle 82D #22-131 |

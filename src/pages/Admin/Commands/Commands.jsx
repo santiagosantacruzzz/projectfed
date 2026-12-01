@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useOrderQueue } from "../../../hooks/useOrderQueue.js";
 import { neighborhoodGraph } from "../../../hooks/useDeliveryRoute.js";
+import { STORE } from "../../../helpers/neighborhood.js";
 import { meters, money, ORDER_STATES, quantity, dateTime } from "../../../helpers/format.js";
 import CommandTicket from "../../../components/Admin/CommandTicket.jsx";
 import DeliveryMap from "../../../components/Cart/DeliveryMap.jsx";
@@ -147,6 +148,6 @@ export default function Commands() {
 // Reconstruye la ruta guardada (ids de esquinas) en coordenadas para dibujarla
 function routeFor(order) {
   if (!Array.isArray(order.ruta)) return null;
-  const coords = order.ruta.map((id) => neighborhoodGraph.nodes.get(id)).filter(Boolean).map((n) => [n.lat, n.lng]);
-  return { coords: [...coords, [order.lat, order.lng]] };
+  const nodes = order.ruta.map((id) => neighborhoodGraph.nodes.get(id)).filter(Boolean);
+  return { nodes, coords: [[STORE.lat, STORE.lng], ...nodes.map((n) => [n.lat, n.lng]), [order.lat, order.lng]] };
 }

@@ -100,8 +100,8 @@ export default function Dashboard() {
         <section className={`${styles.panel} ${styles.wide}`}>
           <h2>Grafo de reparto</h2>
           <p className={styles.explain}>
-            {coverage.total} esquinas y {coverage.edges} tramos de calle. Con BFS desde la tienda: {coverage.r5} esquinas a 5
-            cuadras o menos, {coverage.r10} a 10 o menos. Las rutas de cada domicilio salen de Dijkstra.
+            {coverage.total} esquinas y {coverage.edges} tramos de calle reales de Valle Grande (OpenStreetMap). Con BFS desde la
+            tienda: {coverage.r5} esquinas a 5 tramos o menos, {coverage.r10} a 10 o menos. Las rutas de cada domicilio salen de Dijkstra.
           </p>
         </section>
       </div>

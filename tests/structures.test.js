@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DoublyLinkedList, Stack, Queue, Trie, Heap } from "../src/structures/index.js";
+import { DoublyLinkedList, Stack, Queue, Trie, Heap, haversine } from "../src/structures/index.js";
 import { buildNeighborhood, STORE_CORNER } from "../src/helpers/neighborhood.js";
 import { deliveryFee } from "../src/helpers/delivery.js";
 
@@ -55,16 +55,19 @@ test("heap: max top K y min heap", () => {
   assert.deepEqual([m.pop(), m.pop(), m.pop(), m.pop()], [1, 2, 5, 8]);
 });
 
-test("grafo: Dijkstra rodea los tramos bloqueados", () => {
+test("grafo real: Dijkstra desde la tienda llega por las calles", () => {
   const g = buildNeighborhood();
-  const r = g.shortestPath(STORE_CORNER, "C85-K26");
-  assert.ok(r);
+  assert.ok(g.nodes.size > 500, "esquinas reales de Valle Grande");
+  assert.equal(g.nodes.get(STORE_CORNER).label, "Carrera 23");
+  const destino = [...g.nodes.values()].find((n) => n.label === "Carrera 22 con Calle 85");
+  const r = g.shortestPath(STORE_CORNER, destino.id);
+  assert.ok(r, "hay ruta");
   assert.equal(r.path[0], STORE_CORNER);
-  assert.equal(r.path.at(-1), "C85-K26");
-  // el tramo del parque no aparece en la ruta
-  const pairs = r.path.slice(1).map((id, i) => [r.path[i], id].sort().join("|"));
-  assert.ok(!pairs.includes(["C84-K25", "C85-K25"].sort().join("|")));
-  assert.ok(r.distance > 300 && r.distance < 800, `distancia ${r.distance}`);
+  assert.equal(r.path.at(-1), destino.id);
+  // por calles nunca es más corto que la línea recta
+  assert.ok(r.distance >= haversine(g.nodes.get(STORE_CORNER), destino));
+  // todas las esquinas son alcanzables (componente conexa)
+  assert.equal(g.bfsHops(STORE_CORNER).size, g.nodes.size);
 });
 
 test("tarifa de domicilio", () => {
