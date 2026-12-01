@@ -1,6 +1,6 @@
-# Las Tres SSS · Quesera y salsamentaria
+# Tienda y Quesera Las 3 SSS
 
-Plataforma web de pedidos para Las Tres SSS (Vallegrande, Cali): catálogo con buscador, carrito, domicilios con ruta en el mapa, chat en tiempo real con la tienda y trastienda para el administrador.
+Plataforma web de pedidos para la Tienda y Quesera Las 3 SSS (Valle Grande, Cali): catálogo con buscador, carrito, domicilios con ruta en el mapa, chat en tiempo real con la tienda y trastienda para el administrador.
 
 **Proyecto final — Estructuras de Datos y Algoritmos 2 · Universidad Autónoma de Occidente**
 
@@ -66,7 +66,9 @@ Cada módulo se trabajó en su rama y se mezcló en `main`:
 | `feature/tienda` | Mostrador, tirilla, checkout con mapa, mis pedidos y chat |
 | `feature/trastienda` | Panel del administrador |
 | `docs/entrega` | Documento final y README |
+| `fix/checkout-nota` | Etiqueta de la nota opcional del pedido |
 | `feature/identidad-visual` | Paleta, tipografías y logo de la Tienda y Quesera Las 3 SSS |
 | `fix/llave-publishable` | Variable de la llave publishable de Supabase |
 | `feature/mapa-real` | Grafo con las calles reales de Valle Grande y la tienda en Calle 82D #22-131 |
 | `docs/enlace-figma` | Enlace de la propuesta gráfica en el README |
+| `fix/revision-final` | Revisión: cola con dequeue real, permisos por columna en Supabase y documento |

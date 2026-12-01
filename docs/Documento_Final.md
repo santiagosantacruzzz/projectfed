@@ -1,4 +1,4 @@
-# Las Tres SSS — Documento final
+# Tienda y Quesera Las 3 SSS — Documento final
 
 **Proyecto final · Estructuras de Datos y Algoritmos 2**
 Universidad Autónoma de Occidente · Ingeniería Informática
@@ -12,7 +12,7 @@ Integrante: Santiago Santacruz Samboni (2240524)
 
 ## 1. Problema y alcance
 
-Las Tres SSS es una quesera y salsamentaria del barrio Vallegrande (oriente de Cali). Hoy los pedidos de los vecinos y de los negocios del barrio (tiendas, panaderías) llegan por teléfono o en persona, se anotan a mano y los domicilios se cobran "a ojo". El sistema es una plataforma web para:
+La Tienda y Quesera Las 3 SSS es una quesera y salsamentaria del barrio Valle Grande (comuna 21, oriente de Cali), en la Calle 82D #22-131. Hoy los pedidos de los vecinos y de los negocios del barrio (tiendas, panaderías) llegan por teléfono o en persona, se anotan a mano y los domicilios se cobran "a ojo". El sistema es una plataforma web para:
 
 | Módulo | Qué hace |
 |---|---|
@@ -44,7 +44,7 @@ Las Tres SSS es una quesera y salsamentaria del barrio Vallegrande (oriente de C
 | Mapas | Leaflet + React-Leaflet + OpenStreetMap | Mapa libre, sin llave de API. |
 | Backend | Supabase (PostgreSQL, Auth, Realtime, RLS) | Login real, base relacional, tiempo real y seguridad por fila sin servidor propio. |
 | Despliegue | Netlify | Build automático desde `main`; `netlify.toml` redirige todo a `index.html` (SPA). |
-| Pruebas | `node:test` | Pruebas unitarias de las estructuras (`npm test`). |
+| Pruebas | `node:test` | 7 pruebas unitarias de las estructuras y de la tarifa del domicilio (`npm test`). |
 
 No hay backend propio que desplegar: la lógica de servidor vive en Supabase como funciones SQL (`crear_pedido`, `cancelar_pedido`, `avanzar_pedido`) y políticas RLS.
 
@@ -83,7 +83,7 @@ Cada cambio en el carrito apila su acción contraria (si se quitó, "insertar en
 
 ### 3.3 Cola — riel de comandas
 
-Los pedidos en estado `pendiente` se cargan en orden de llegada a una cola enlazada (`front`/`rear`). Cuando entra un pedido nuevo (evento INSERT de Supabase Realtime) se hace `enqueue`; el botón **Tomar la del frente** atiende el `peek()` de la cola y lo pasa a "Alistando".
+Los pedidos en estado `pendiente` se cargan en orden de llegada a una cola enlazada (`front`/`rear`). Cuando entra un pedido nuevo (evento INSERT de Supabase Realtime) se hace `enqueue`; el botón **Tomar la del frente** mira el `peek()`, lo pasa a "Alistando" en la base y lo saca de la cola con `dequeue()`.
 
 **Por qué:** en la tienda se despacha en orden de llegada (FIFO); es la regla justa con los clientes. Con nodos enlazados, `dequeue` es O(1) (un arreglo con `shift()` sería O(n)). `removeById` (O(n)) cubre el caso real de un cliente que cancela antes de ser atendido.
 
@@ -91,7 +91,7 @@ Los pedidos en estado `pendiente` se cargan en orden de llegada a una cola enlaz
 
 Se indexa cada palabra del nombre de cada producto y de su categoría ("queso costeño" → `queso`, `costeno`), normalizada sin tildes. Cada nodo final guarda el conjunto de ids de productos.
 
-**Por qué:** buscar un prefijo cuesta **O(L)** (L = letras escritas), sin importar cuántos productos haya. Indexar por palabra permite que "cos" encuentre *Queso costeño* aunque la palabra no esté al inicio del nombre. Si se escriben varias palabras ("queso cos"), se intersectan los conjuntos de cada prefijo. La pantalla muestra el camino recorrido en el trie (letra que existe en verde, letra donde se corta tachada) y sugiere las palabras completas que cuelgan del nodo (recorrido DFS).
+**Por qué:** buscar un prefijo cuesta **O(L)** (L = letras escritas), sin importar cuántos productos haya. Indexar por palabra permite que "cos" encuentre *Queso costeño* aunque la palabra no esté al inicio del nombre. Si se escriben varias palabras ("queso cos"), se intersectan los conjuntos de cada prefijo. La pantalla muestra el camino recorrido en el trie (cada letra que existe se resalta en amarillo; la letra donde se corta la búsqueda sale tachada) y sugiere las palabras completas que cuelgan del nodo (recorrido DFS).
 
 ### 3.5 Heap binario — ranking, inventario y Dijkstra
 
@@ -120,7 +120,7 @@ Cuando el cliente toca el mapa: se busca la esquina más cercana (`nearestNode`,
 
 ## 4. Base de datos (Supabase)
 
-Script completo en `supabase/schema.sql`; catálogo inicial en `supabase/seed.sql`.
+Script completo en `supabase/schema.sql`; catálogo inicial en `supabase/seed.sql`; `supabase/ajustes-seguridad.sql` aplica los permisos por columna en una base creada antes.
 
 ```
 profiles (id → auth.users, nombre, negocio, telefono, rol)
@@ -132,7 +132,7 @@ mensajes (id, cliente_id → profiles, autor_id → profiles, pedido_id → pedi
 
 - **Login y registro reales** con Supabase Auth; un trigger crea el perfil con nombre, negocio y celular.
 - **Transacción de datos:** `crear_pedido` inserta el pedido y sus renglones, bloquea cada producto con `FOR UPDATE`, valida stock, horario, mínimo y cobertura, descuenta existencias y calcula el total con los precios de la base. Si cualquier paso falla, PostgreSQL hace *rollback* y no queda nada a medias. `cancelar_pedido` devuelve el stock en la misma transacción.
-- **Seguridad (RLS):** el cliente solo ve sus pedidos y su conversación; solo el admin modifica productos y avanza pedidos. Los pedidos no se pueden insertar ni editar directo desde el navegador, solo con las funciones.
+- **Seguridad (RLS y permisos por columna):** el cliente solo ve sus pedidos y su conversación; solo el admin modifica productos y avanza pedidos. Los pedidos no se pueden insertar ni editar directo desde el navegador, solo con las funciones. De un mensaje solo se puede cambiar la marca de leído (nunca el texto) y del perfil solo nombre, negocio y celular (nunca el rol).
 - **Tiempo real:** `mensajes`, `pedidos` y `productos` están en la publicación `supabase_realtime` (chat, riel de comandas, estado del pedido y catálogo se actualizan solos).
 
 ---

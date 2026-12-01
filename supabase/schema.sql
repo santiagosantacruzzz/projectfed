@@ -284,10 +284,15 @@ create policy "marcar leido" on public.mensajes
 grant usage on schema public to anon, authenticated;
 grant select on public.productos to anon, authenticated;
 grant insert, update, delete on public.productos to authenticated;
-grant select, update on public.profiles to authenticated;
+grant select on public.profiles to authenticated;
+-- Solo se pueden editar estas columnas del perfil (el rol no)
+grant update (nombre, negocio, telefono) on public.profiles to authenticated;
 grant select on public.pedidos, public.pedido_items to authenticated;
-grant select, insert, update on public.mensajes to authenticated;
+grant select, insert on public.mensajes to authenticated;
+-- De un mensaje solo se puede cambiar si está leído, nunca el texto ni el autor
+grant update (leido) on public.mensajes to authenticated;
 grant execute on function public.crear_pedido, public.cancelar_pedido, public.avanzar_pedido, public.es_admin to authenticated;
+grant execute on function public.es_admin to anon;
 
 -- ---------- 9. TIEMPO REAL ----------------------------------------------
 -- Chat, riel de comandas y estado del pedido se actualizan en vivo

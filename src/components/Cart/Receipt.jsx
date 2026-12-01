@@ -13,7 +13,7 @@ export default function Receipt({ items, subtotal, extra = [], onSet, onRemove, 
       <header className={styles.head}>
         <p className={styles.shop}>LAS 3 SSS</p>
         <p>Tienda y quesera</p>
-        <p>Vallegrande · Cali</p>
+        <p>Valle Grande · Cali</p>
         <p className={styles.rule}>{title}</p>
       </header>
 

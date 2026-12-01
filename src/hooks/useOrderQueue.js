@@ -66,6 +66,13 @@ export function useOrderQueue() {
     const front = queue.peek();
     if (!front) return null;
     await advanceOrder(front.id);
+    // Sale por el frente de la cola (dequeue) y pasa a la columna "Alistando"
+    setQueue((prev) => {
+      const next = Queue.from(prev.toArray());
+      if (next.peek()?.id === front.id) next.dequeue();
+      return next;
+    });
+    setInProgress((prev) => [...prev.filter((o) => o.id !== front.id), { ...front, estado: "preparando" }].sort(byDate));
     return front;
   }, [queue]);
 
